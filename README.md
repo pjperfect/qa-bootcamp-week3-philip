@@ -56,3 +56,13 @@ You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tes
 from chatbot import ask, all_answers
 from agent import run_agent
 ```
+
+## Day 12 — SQL and Python
+
+| File | Description |
+|---|---|
+| `sql/data-quality.sql` | SQL queries checking the five data quality rules and the optional stretch exercise. |
+| `python_basics/dictionaries.py` | Demonstrates creating, accessing, updating and removing dictionary items. |
+| `python_basics/functions.py` | Demonstrates functions, default parameters, return values and lambda functions. |
+| `python_basics/conditionals.py` | Demonstrates conditional statements, comparison, logical, membership and identity operators. |
+| `src/profile_validator.py` | Recreates the Week 2 TypeScript profile validator in Python, handling missing settings and notifications safely. |
