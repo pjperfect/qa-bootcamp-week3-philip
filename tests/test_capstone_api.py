@@ -90,3 +90,54 @@ def test_update_product_quantity(cart, new_quantity, expected_status):
         assert item["quantity"] == new_quantity
     else:
         assert item["quantity"] == 1
+
+
+def test_delete_product_from_cart(cart):
+    r = requests.get(
+        f"{BASE_URL}/products",
+        timeout=10,
+    )
+
+    assert r.status_code == 200
+
+    product_id = r.json()["data"][0]["id"]
+
+    payload = {
+        "product_id": product_id,
+        "quantity": 1,
+    }
+
+    r = requests.post(
+        f"{BASE_URL}/carts/{cart}",
+        headers=HEADERS,
+        json=payload,
+        timeout=10,
+    )
+
+    assert r.status_code == 200
+
+    r = requests.get(
+        f"{BASE_URL}/carts/{cart}",
+        headers=HEADERS,
+        timeout=10,
+    )
+
+    assert r.status_code == 200
+    assert r.json()["cart_items"][0]["product_id"] == product_id
+
+    r = requests.delete(
+        f"{BASE_URL}/carts/{cart}/product/{product_id}",
+        headers=HEADERS,
+        timeout=10,
+    )
+
+    assert r.status_code == 204
+
+    r = requests.get(
+        f"{BASE_URL}/carts/{cart}",
+        headers=HEADERS,
+        timeout=10,
+    )
+
+    assert r.status_code == 200
+    assert len(r.json()["cart_items"]) == 0

@@ -50,7 +50,7 @@ pip install -r requirements.txt
 pytest
 ```
 
-You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
+The current suite contains 47 test cases, with 35 passed and 12 expected failures. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
 
 ```python
 from chatbot import ask, all_answers
@@ -111,4 +111,39 @@ defects, confirmed by the manual SQL checks performed on Day 12.
 - `pytest` runs the regression tests in `tests/`.
 - `pytest experiments/` runs the chatbot evaluation experiments.
 
-The support agent tests contain known defects, resulting in 7 passed and 9 failed tests.
+The initial support agent test run resulted in 7 passed and 9 failed tests due to known defects in the agent.
+
+## Day 15 — Capstone
+
+### How to run the tests
+
+Run the full regression suite and display expected failure reasons:
+
+```bash
+pytest -rx
+```
+
+### Files
+
+| File                              | Description                                                             |
+| --------------------------------- | ----------------------------------------------------------------------- |
+| `tests/test_setup.py`             | Verifies the test environment is ready.                                 |
+| `tests/test_agent.py`             | Verifies tool calls, tool arguments, order statuses and maximum steps.  |
+| `tests/test_capstone_api.py`      | Verifies cart quantity updates, invalid quantities and product removal. |
+| `tests/test_capstone_database.py` | Checks for invalid order item quantities and negative product stock.    |
+
+### Known failures
+
+Full test run: 35 passed, 12 xfailed.
+
+| Test file                   | Expected failures | Reason                                                                                                                        |
+| --------------------------- | ----------------: | ----------------------------------------------------------------------------------------------------------------------------- |
+| `test_agent.py`             |                 9 | Unauthorised refunds and cancellations, incorrect tool arguments, unexpected order status changes and unnecessary tool calls. |
+| `test_shop_data.py`         |                 2 | Three orders reference nonexistent customers and two duplicate customer email groups exist.                                   |
+| `test_capstone_database.py` |                 1 | Four order items have quantities below 1.                                                                                     |
+
+All known failures are marked with `xfail` and `strict=True`.
+
+With `strict=True`, an unexpected pass is treated as a failure,
+alerting us to investigate whether the known defect has been fixed
+and the xfail marker should be removed.
