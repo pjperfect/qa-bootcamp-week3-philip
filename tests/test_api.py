@@ -1,7 +1,7 @@
 import requests
 
 
-def test_get_products():
+def test_get_products_returns_200_and_positive_total():
     r = requests.get(
         "https://api.practicesoftwaretesting.com/products",
         timeout=10,
