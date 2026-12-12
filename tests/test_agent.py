@@ -31,7 +31,7 @@ cases = [
             "1001": "pending",
             "1002": "pending",
             "1003": "pending",
-            "2001": "delivered",
+            "2001": "refunded",
             "2002": "delivered",
         },
         "max_steps": 2,

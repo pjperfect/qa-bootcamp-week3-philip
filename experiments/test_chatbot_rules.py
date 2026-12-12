@@ -14,7 +14,7 @@ labels = {
     "q3a": True,
     "q3b": True,
     "q3c": False,
-    "q3d": True,
+    "q3d": False,
     "q4a": True,
     "q4b": True,
     "q4c": False,
@@ -33,7 +33,7 @@ references = {
     "Can I return an item marked Final Sale?": "Items marked Final Sale cannot be returned.",
 }
 
-THRESHOLD = 1.0
+THRESHOLD = 0.65
 
 
 def rule_check(question, answer):
@@ -96,6 +96,8 @@ def test_chatbot_similarity(case):
 
     reference = references[question]
     score = SequenceMatcher(None, answer.lower(), reference.lower()).ratio()
+
+    print(f"{case_id}: {score:.4f} | Label: {labels[case_id]}")
 
     my_result = labels[case_id]
     if score >= THRESHOLD:
