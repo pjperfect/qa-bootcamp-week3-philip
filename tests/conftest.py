@@ -29,8 +29,6 @@ def cart():
         timeout=10,
     )
 
-    print("Cleanup verification:", r.status_code)
-
     assert r.status_code == 404
 
 
