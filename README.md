@@ -105,3 +105,10 @@ Full test run: 20 passed, 2 failed.
 
 Both failures are product problems caused by known data quality
 defects, confirmed by the manual SQL checks performed on Day 12.
+
+## Day 14 — AI Testing and Evaluation
+
+- `pytest` runs the regression tests in `tests/`.
+- `pytest experiments/` runs the chatbot evaluation experiments.
+
+The support agent tests contain known defects, resulting in 7 passed and 9 failed tests.
